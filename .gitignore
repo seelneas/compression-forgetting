@@ -1,0 +1,12 @@
+data/
+results/raw/
+checkpoints/
+*.pt
+*.pth
+*.onnx
+*.npy
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+wandb/
+runs/
