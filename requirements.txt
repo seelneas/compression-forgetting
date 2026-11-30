@@ -1,0 +1,14 @@
+torch
+torchvision
+datasets
+onnx
+onnxruntime
+torch-pruning
+numpy
+pandas
+scipy
+scikit-learn
+matplotlib
+pyyaml
+tqdm
+pytest
