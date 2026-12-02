@@ -1,5 +1,5 @@
 
-# Paper 04: To Prune, or Not to Prune – Exploring the Efficacy of Pruning for Model Compression
+# Paper 05: To Prune, or Not to Prune – Exploring the Efficacy of Pruning for Model Compression
 
 ## 1. Research Problem
 
