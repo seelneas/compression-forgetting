@@ -1,0 +1,29 @@
+plantdoc_label,plantvillage_label,decision,rationale
+Apple Scab Leaf,Apple___Apple_scab,include,Same named disease
+Apple leaf,,exclude,Generic label; health status is unclear
+Apple rust leaf,,review,Needs confirmation that it means cedar apple rust
+Bell_pepper leaf,,exclude,Generic label; health status is unclear
+Bell_pepper leaf spot,,review,Leaf spot does not uniquely identify bacterial spot
+Blueberry leaf,,exclude,Generic label; health status is unclear
+Cherry leaf,,exclude,Generic label; health status is unclear
+Corn Gray leaf spot,Corn_(maize)___Cercospora_leaf_spot Gray_leaf_spot,include,Same named disease
+Corn leaf blight,,exclude,Broad label; does not identify a specific blight
+Corn rust leaf,Corn_(maize)___Common_rust_,include,Same named disease
+Peach leaf,,exclude,Generic label; health status is unclear
+Potato leaf early blight,Potato___Early_blight,include,Same named disease
+Potato leaf late blight,Potato___Late_blight,include,Same named disease
+Raspberry leaf,,exclude,Generic label; health status is unclear
+Soyabean leaf,,exclude,Generic label; health status is unclear
+Squash Powdery mildew leaf,Squash___Powdery_mildew,include,Same named disease
+Strawberry leaf,,exclude,Generic label; health status is unclear
+Tomato Early blight leaf,Tomato___Early_blight,include,Same named disease
+Tomato Septoria leaf spot,Tomato___Septoria_leaf_spot,include,Same named disease
+Tomato leaf,,exclude,Generic label; health status is unclear
+Tomato leaf bacterial spot,Tomato___Bacterial_spot,include,Same named disease
+Tomato leaf late blight,Tomato___Late_blight,include,Same named disease
+Tomato leaf mosaic virus,Tomato___Tomato_mosaic_virus,include,Same named disease
+Tomato leaf yellow virus,Tomato___Tomato_Yellow_Leaf_Curl_Virus,include,Same named disease
+Tomato mold leaf,Tomato___Leaf_Mold,include,Same named disease
+Tomato two spotted spider mites leaf,Tomato___Spider_mites Two-spotted_spider_mite,exclude,No PlantDoc test images in the checked checkout
+grape leaf,,exclude,Generic label; health status is unclear
+grape leaf black rot,Grape___Black_rot,include,Same named disease
