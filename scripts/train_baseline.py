@@ -31,7 +31,7 @@ def main():
     )
 
     batch_size = 16
-    pilot_batches = 100
+    pilot_batches = 10000
     report_every = 10
 
     loaders = build_dataloaders(batch_size=batch_size, num_workers=0)
@@ -95,6 +95,19 @@ def main():
                 f"running loss: {total_loss / total_examples:.4f}"
             )
 
+    checkpoint_path = Path("checkpoints/resnet18_baseline_epoch1.pt")
+    checkpoint_path.parent.mkdir(parents=True, exist_ok=True)
+
+    torch.save(
+        {
+            "model_state_dict": model.state_dict(),
+            "class_names": loaders["class_names"],
+            "epoch": 1,
+        },
+        checkpoint_path,
+    )
+    print(f"Checkpoint saved: {checkpoint_path}")
+        
     sync_device(device)
     elapsed = time.time() - start_time
 
