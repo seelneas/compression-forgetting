@@ -69,7 +69,7 @@ def main():
         "mps" if torch.backends.mps.is_available() else "cpu"
     )
 
-    checkpoint_path = Path("checkpoints/resnet18_structured_10.pt")
+    checkpoint_path = Path("checkpoints/resnet18_structured_20.pt")
     checkpoint = torch.load(
         checkpoint_path,
         map_location="cpu",
@@ -130,7 +130,7 @@ def main():
         )
 
         output_path = Path(
-            f"checkpoints/resnet18_structured_10_finetuned_epoch{epoch + 1}.pt"
+            f"checkpoints/resnet18_structured_20_finetuned_epoch{epoch + 1}.pt"
         )
 
         torch.save(

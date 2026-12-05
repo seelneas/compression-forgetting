@@ -301,3 +301,55 @@ CPU inference latency improved by approximately 16.57% at batch size 1 and 15.66
 After three recovery fine-tuning epochs, PlantVillage accuracy was slightly higher than the baseline, while calibration remained worse. PlantDoc metrics also improved, although its small evaluation sample limits the strength of this conclusion.
 
 Unlike unstructured pruning, structured pruning physically reduced channel dimensions and produced measurable storage and CPU latency improvements.
+
+
+### Structured Pruning — 20% Trial
+
+#### Methodology
+
+- Requested channel-pruning ratio: 20%
+- Importance criterion: L2 magnitude
+- Dependency handling: Torch-Pruning 1.6.0
+- Recovery fine-tuning: 3 epochs
+- Optimizer: SGD
+- Learning rate: 0.0001
+- Batch size: 32
+
+#### PlantVillage Results
+
+| Metric | Baseline | Structured 20% |
+|---|---:|---:|
+| Accuracy | 98.37% | 97.82% |
+| Macro accuracy | 97.78% | 96.37% |
+| NLL | 0.0524 | 0.0866 |
+| ECE | 0.00745 | 0.0307 |
+
+#### PlantDoc Results
+
+| Metric | Baseline | Structured 20% |
+|---|---:|---:|
+| Accuracy | 25.22% | 26.96% |
+| Macro accuracy | 24.82% | 28.73% |
+| NLL | 3.4784 | 3.2076 |
+| ECE | 0.3902 | 0.2687 |
+
+#### Efficiency Results
+
+| Metric | Baseline | Structured 20% |
+|---|---:|---:|
+| Checkpoint size | 42.79 MB | 26.74 MB |
+| Parameters | 11,196,006 | 6,990,502 |
+| Batch 1 latency | 10.38 ms | 7.31 ms |
+| Batch 16 latency | 16.66 ms | 10.72 ms |
+
+#### Interpretation
+
+The 20% structured-pruning trial reduced total parameters by approximately 37.56% and checkpoint size by approximately 37.51%.
+
+CPU latency improved by approximately 29.58% at batch size 1 and 35.65% at batch size 16.
+
+After three recovery fine-tuning epochs, PlantVillage accuracy was 97.82%, compared with 98.37% for the baseline.
+
+PlantDoc accuracy was 26.96%, with macro accuracy of 28.73%. Since PlantDoc contains only 115 images across 14 represented classes, these external evaluation results are preliminary.
+
+The 20% model provides a stronger efficiency improvement than the 10% model, at the cost of some in-domain accuracy and calibration.
