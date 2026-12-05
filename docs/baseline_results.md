@@ -183,3 +183,66 @@ These results demonstrate that unstructured weight sparsity does not automatical
 ### Main Finding
 
 Unstructured pruning alone was insufficient to achieve practical model compression or CPU acceleration in this experiment. Moderate sparsity preserved much of the original model's predictive performance, but aggressive sparsity substantially damaged accuracy without providing measurable efficiency benefits.
+
+
+# Consolidated Compression Comparison
+
+## PlantVillage Validation
+
+| Method | Accuracy | Macro Accuracy | NLL | ECE |
+|---|---:|---:|---:|---:|
+| Baseline ResNet18 | 98.37% | 97.78% | 0.0524 | 0.00745 |
+| INT8 PTQ | 98.23% | 97.78% | 0.0564 | 0.00771 |
+| Distillation, epoch 5 | 98.65% | 98.15% | 0.0428 | 0.00729 |
+| Pruning 30% | 98.37% | 97.90% | 0.0536 | 0.00786 |
+| Pruning 50% | 97.98% | 96.93% | 0.0618 | 0.00921 |
+| Pruning 70% | 93.70% | 90.11% | 0.2312 | 0.06571 |
+| Pruning 90% | 7.11% | 6.45% | 6.2963 | 0.39771 |
+
+## PlantDoc External Evaluation
+
+| Method | Accuracy | Macro Accuracy | NLL | ECE |
+|---|---:|---:|---:|---:|
+| Baseline ResNet18 | 25.22% | 24.82% | 3.4784 | 0.3902 |
+| INT8 PTQ | 26.09% | 25.41% | 3.5099 | 0.3849 |
+| Distillation, epoch 5 | 28.70% | 29.04% | 3.6332 | 0.3517 |
+| Pruning 30% | 26.09% | 26.09% | 3.4723 | 0.39136 |
+| Pruning 50% | 26.96% | 26.92% | 3.7308 | 0.41572 |
+| Pruning 70% | 23.48% | 24.12% | 3.9123 | 0.35718 |
+| Pruning 90% | 8.70% | 7.30% | 6.3705 | 0.39476 |
+
+PlantDoc results are based on 115 images across 14 represented classes. They should be interpreted cautiously.
+
+## Model Size and CPU Efficiency
+
+| Method | Checkpoint Size | Parameters | Batch 1 (ms/image) | Batch 16 (ms/image) |
+|---|---:|---:|---:|---:|
+| Baseline ResNet18 | 42.79 MB | 11,196,006 | 10.38 | 16.66 |
+| INT8 PTQ | ~11 MB* | Not directly comparable | 12.94 | 12.61 |
+| Distillation, epoch 5 | 6.07 MB | 1,556,806 | 29.33 | 25.53 |
+| Pruning 30% | 42.79 MB | 11,196,006 | 9.82 | 16.48 |
+| Pruning 50% | 42.79 MB | 11,196,006 | 10.76 | 17.64 |
+| Pruning 70% | 42.79 MB | 11,196,006 | 10.73 | 17.63 |
+| Pruning 90% | 42.79 MB | 11,196,006 | 12.70 | 17.96 |
+
+*The INT8 file size is approximate and comes from a quantized state-dict file, so it is not a strictly equivalent measurement to the full model checkpoints.
+
+## Overall Findings
+
+1. **Knowledge distillation:** The epoch-5 MobileNetV3-Small student achieved the strongest PlantVillage validation accuracy (98.65%) and PlantDoc accuracy (28.70%). It reduced parameter count by approximately 86% and checkpoint size substantially, but CPU inference was slower than the baseline.
+
+2. **INT8 PTQ:** Retained accuracy close to the baseline and improved batch-16 CPU latency. However, batch-1 latency was slower. Its storage comparison requires consistent serialization formats.
+
+3. **Unstructured pruning:** Moderate sparsity (30–50%) largely preserved PlantVillage performance, but pruning did not reduce checkpoint size or consistently improve CPU latency. At 90% sparsity, predictive performance collapsed.
+
+4. **External generalization:** All methods achieved much lower accuracy on PlantDoc than on PlantVillage. This highlights the challenge of transferring performance across datasets and image conditions.
+
+5. **Compression trade-offs:** No method was best across every metric. Model size, inference latency, predictive performance, and calibration must be considered together.
+
+## Experimental Limitations
+
+- PlantDoc contains only 115 evaluated images and 14 represented classes.
+- PlantDoc uses a project-defined mapping to PlantVillage classes.
+- CPU benchmark timings depend on hardware, runtime, and measurement conditions.
+- The INT8 checkpoint-size measurement is not directly comparable to the other full checkpoints.
+- The experiments evaluate specific configurations and should not be interpreted as universal conclusions about compression methods.
