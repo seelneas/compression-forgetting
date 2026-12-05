@@ -87,6 +87,7 @@ def build_dataloaders(
         )
 
     train_dataset = make_dataset("train", train_transform)
+    calibration_dataset = make_dataset("train", eval_transform)
     validation_dataset = make_dataset("validation", eval_transform)
     test_dataset = make_dataset("test", eval_transform)
 
@@ -108,6 +109,7 @@ def build_dataloaders(
 
     return {
         "train": make_loader(train_dataset, shuffle=True),
+        "calibration" : make_loader(calibration_dataset, shuffle = False),
         "validation": make_loader(validation_dataset, shuffle=False),
         "test": make_loader(test_dataset, shuffle=False),
         "plantdoc": make_loader(plantdoc_dataset, shuffle=False),
