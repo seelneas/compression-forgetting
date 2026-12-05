@@ -16,13 +16,13 @@ def main():
     device = torch.device("cpu")
 
     architecture_checkpoint = torch.load(
-        "checkpoints/resnet18_structured_20.pt",
+        "checkpoints/resnet18_structured_30.pt",
         map_location=device,
         weights_only=False,
     )
 
     trained_checkpoint = torch.load(
-        "checkpoints/resnet18_structured_20_finetuned_epoch3.pt",
+        "checkpoints/resnet18_structured_30_finetuned_epoch3.pt",
         map_location=device,
         weights_only=False,
     )

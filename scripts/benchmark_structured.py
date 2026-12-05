@@ -40,11 +40,11 @@ def main():
     device = torch.device("cpu")
 
     architecture_path = Path(
-        "checkpoints/resnet18_structured_20.pt"
+        "checkpoints/resnet18_structured_30.pt"
     )
 
     trained_path = Path(
-        "checkpoints/resnet18_structured_20_finetuned_epoch3.pt"
+        "checkpoints/resnet18_structured_30_finetuned_epoch3.pt"
     )
 
     architecture = torch.load(
