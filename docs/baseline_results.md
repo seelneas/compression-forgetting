@@ -401,6 +401,6 @@ The measured checkpoint size is 20.22 MB. However, checkpoint files may contain 
 
 The 30% structured-pruning model provides the strongest CPU efficiency among the structured-pruning levels tested so far. After three fine-tuning epochs, it reaches 97.11% PlantVillage accuracy, 1.26 percentage points below baseline. Macro accuracy and calibration also decline relative to baseline.
 
-Compared with the 20% structured model, the 30% model is faster and has fewer parameters, but its PlantVillage accuracy is lower by 0.71 percentage points and its PlantDoc accuracy is lower by 3.48 points. Given the limited PlantDoc sample size, external-test differences should be interpreted cautiously.
+Compared with the 20% structured model, the 30% model is faster and has fewer parameters, but its PlantVillage accuracy is lower by 0.71 percentage points and its PlantDoc accuracy is lower by 3.48 points. Given the limited PlantDoc sample size, external-test differences should be interpreted cautiously. The models were saved as model-only state dictionaries using the same serialization format. The baseline is 42.78 MB and the structured 30% model is 20.22 MB, a 52.73% reduction in model-only checkpoint size. This is consistent with the 52.81% reduction in parameter count.
 
 Overall, this experiment shows a stronger efficiency–accuracy trade-off at the 30% requested pruning ratio. The checkpoint-size comparison remains provisional until normalized model-only files are compared.
