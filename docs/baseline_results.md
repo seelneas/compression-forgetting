@@ -25,3 +25,10 @@ Lowest class accuracies:
 - ECE: 0.3902
 
 Interpretation: strong PlantVillage validation performance does not transfer to the PlantDoc sample. Treat PlantDoc as an external robustness check; its sample is limited and uses the project's label mapping.
+
+## CPU benchmark
+
+- Checkpoint size: 42.79 MB
+- Parameters: 11,196,006
+- Batch size 1: 10.38 ms/image
+- Batch size 16: 16.66 ms/image
