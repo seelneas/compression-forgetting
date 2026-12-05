@@ -116,3 +116,70 @@ PlantDoc contains only 115 evaluated images across 14 represented classes. Treat
 - Despite its smaller size, the student was slower than ResNet18 in this CPU benchmark: 29.33 vs. 10.38 ms/image at batch size 1, and 25.53 vs. 16.66 ms/image at batch size 16.
 - The student therefore demonstrates a substantial model-size reduction, but not a CPU latency improvement on this setup.
 - Benchmark timings are specific to the hardware and runtime configuration and may vary across runs.
+
+
+## Unstructured Pruning Results
+
+### Methodology
+
+Global L1 unstructured pruning was applied independently to the original ResNet18 baseline checkpoint.
+
+Pruning was performed on Conv2d and Linear layer weights at four sparsity levels:
+
+- 30%
+- 50%
+- 70%
+- 90%
+
+The resulting zero-valued weights were made permanent using `prune.remove`.
+
+All models were evaluated on:
+1. PlantVillage validation set
+2. PlantDoc external test set
+
+CPU inference was benchmarked using batch sizes 1 and 16, with 10 warmup iterations and 50 timed iterations.
+
+### PlantVillage Validation Results
+
+| Sparsity | Accuracy | Macro Accuracy | NLL | ECE |
+|---|---:|---:|---:|---:|
+| 30% | 98.37% | 97.90% | 0.0536 | 0.00786 |
+| 50% | 97.98% | 96.93% | 0.0618 | 0.00921 |
+| 70% | 93.70% | 90.11% | 0.2312 | 0.06571 |
+| 90% | 7.11% | 6.45% | 6.2963 | 0.39771 |
+
+### PlantDoc External Evaluation Results
+
+| Sparsity | Accuracy | Macro Accuracy | NLL | ECE |
+|---|---:|---:|---:|---:|
+| 30% | 26.09% | 26.09% | 3.4723 | 0.39136 |
+| 50% | 26.96% | 26.92% | 3.7308 | 0.41572 |
+| 70% | 23.48% | 24.12% | 3.9123 | 0.35718 |
+| 90% | 8.70% | 7.30% | 6.3705 | 0.39476 |
+
+PlantDoc evaluation contains 115 images across 14 represented classes. Results should therefore be interpreted cautiously.
+
+### CPU Benchmark Results
+
+| Sparsity | Checkpoint Size | Parameters | Batch 1 (ms/image) | Batch 16 (ms/image) |
+|---|---:|---:|---:|---:|
+| 30% | 42.79 MB | 11,196,006 | 9.82 | 16.48 |
+| 50% | 42.79 MB | 11,196,006 | 10.76 | 17.64 |
+| 70% | 42.79 MB | 11,196,006 | 10.73 | 17.63 |
+| 90% | 42.79 MB | 11,196,006 | 12.70 | 17.96 |
+
+### Discussion
+
+Unstructured pruning produced different accuracy outcomes depending on the sparsity level.
+
+At 30% and 50% sparsity, the model retained strong PlantVillage validation performance. At 70%, performance declined noticeably. At 90%, the model experienced severe classification degradation.
+
+However, increasing sparsity did not reduce checkpoint size or parameter count. All pruned checkpoints remained approximately 42.79 MB with 11,196,006 parameters.
+
+CPU inference latency also did not improve with increasing sparsity. The 90% sparse model was slower than the 30% sparse model in both benchmark settings.
+
+These results demonstrate that unstructured weight sparsity does not automatically translate into practical storage or inference efficiency when using a conventional dense model representation and CPU execution.
+
+### Main Finding
+
+Unstructured pruning alone was insufficient to achieve practical model compression or CPU acceleration in this experiment. Moderate sparsity preserved much of the original model's predictive performance, but aggressive sparsity substantially damaged accuracy without providing measurable efficiency benefits.
