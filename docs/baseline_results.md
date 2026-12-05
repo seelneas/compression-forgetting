@@ -353,3 +353,54 @@ After three recovery fine-tuning epochs, PlantVillage accuracy was 97.82%, compa
 PlantDoc accuracy was 26.96%, with macro accuracy of 28.73%. Since PlantDoc contains only 115 images across 14 represented classes, these external evaluation results are preliminary.
 
 The 20% model provides a stronger efficiency improvement than the 10% model, at the cost of some in-domain accuracy and calibration.
+
+## Structured Channel Pruning — 30% Requested Ratio
+
+### Method
+
+A ResNet-18 baseline was structurally pruned using Torch-Pruning with L2 magnitude importance and a requested pruning ratio of 30%. The resulting model was fine-tuned for three epochs on PlantVillage using SGD (learning rate 0.0001, momentum 0.9, weight decay 0.0001, batch size 32).
+
+The requested pruning ratio refers to the pruning configuration; it does not equal the total parameter reduction. The final model has 52.81% fewer parameters than the baseline.
+
+### PlantVillage Validation
+
+| Metric | Baseline | Structured 30% |
+|---|---:|---:|
+| Accuracy | 98.37% | 97.11% |
+| Macro accuracy | 97.78% | 94.79% |
+| NLL | 0.0524 | 0.1236 |
+| ECE | 0.00745 | 0.0464 |
+
+### PlantDoc External Evaluation
+
+PlantDoc evaluation contains 115 images across 14 represented classes.
+
+| Metric | Baseline | Structured 30% |
+|---|---:|---:|
+| Accuracy | 25.22% | 23.48% |
+| Macro accuracy | 24.82% | 24.00% |
+| NLL | 3.4784 | 3.2746 |
+| ECE | 0.3902 | 0.2605 |
+
+PlantDoc results should be interpreted cautiously because of the small evaluation sample.
+
+### Model Efficiency
+
+| Metric | Baseline | Structured 30% |
+|---|---:|---:|
+| Parameters | 11,196,006 | 5,283,902 |
+| Checkpoint size | 42.79 MB | 20.22 MB |
+| CPU latency, batch 1 | 10.38 ms/image | 6.33 ms/image |
+| CPU latency, batch 16 | 16.66 ms/image | 9.13 ms/image |
+
+Relative to baseline, the structured 30% model has 52.81% fewer parameters, 39.0% lower batch-1 latency, and 45.2% lower batch-16 latency.
+
+The measured checkpoint size is 20.22 MB. However, checkpoint files may contain different metadata or optimizer state, so the size reduction should not be treated as a definitive model-only storage comparison until both models are saved and measured in the same format.
+
+### Interpretation
+
+The 30% structured-pruning model provides the strongest CPU efficiency among the structured-pruning levels tested so far. After three fine-tuning epochs, it reaches 97.11% PlantVillage accuracy, 1.26 percentage points below baseline. Macro accuracy and calibration also decline relative to baseline.
+
+Compared with the 20% structured model, the 30% model is faster and has fewer parameters, but its PlantVillage accuracy is lower by 0.71 percentage points and its PlantDoc accuracy is lower by 3.48 points. Given the limited PlantDoc sample size, external-test differences should be interpreted cautiously.
+
+Overall, this experiment shows a stronger efficiency–accuracy trade-off at the 30% requested pruning ratio. The checkpoint-size comparison remains provisional until normalized model-only files are compared.

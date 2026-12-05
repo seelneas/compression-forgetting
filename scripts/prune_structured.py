@@ -38,7 +38,7 @@ def main():
         model,
         example_inputs,
         importance=tp.importance.MagnitudeImportance(p=2),
-        pruning_ratio=0.20,
+        pruning_ratio=0.30,
         ignored_layers=ignored_layers,
         round_to=8,
     )
@@ -49,7 +49,7 @@ def main():
     model.eval()
 
     output_path = Path(
-        "checkpoints/resnet18_structured_20.pt"
+        "checkpoints/resnet18_structured_30.pt"
     )
 
     torch.save(
@@ -57,7 +57,7 @@ def main():
             "model_state_dict": model.state_dict(),
             "class_names": checkpoint["class_names"],
             "pruning": "dependency_aware_magnitude",
-            "requested_pruning_ratio": 0.20,
+            "requested_pruning_ratio": 0.30,
             "model": model,
         },
         output_path,
