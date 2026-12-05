@@ -1,3 +1,5 @@
+
+
 # Baseline Results
 
 Model: pretrained ResNet18, fine-tuned for one epoch  
@@ -71,3 +73,46 @@ PlantDoc results are based on a small, mapped external test set and should be in
 - Compared with the baseline, INT8 inference was slower at batch size 1 (12.94 vs. 10.38 ms/image) but faster per image at batch size 16 (12.61 vs. 16.66 ms/image).
 - The quantized state-dict file was approximately 11 MB. This is not a strict apples-to-apples size comparison with the 42.79 MB baseline checkpoint, which includes additional checkpoint data.
 - The current benchmark uses the converted quantized model on CPU; timing differences should be interpreted in light of hardware and runtime variability.
+
+## Knowledge Distillation
+
+### Method
+- Used the baseline ResNet18 checkpoint as the teacher.
+- Used pretrained MobileNetV3-Small as the student, with its final classifier adapted for the project's 38 classes.
+- Trained the student using a combination of hard-label cross-entropy and teacher-student KL-divergence loss.
+- Used temperature 4.0 and alpha 0.5 for distillation.
+- Trained for five epochs total. Epoch 1 used learning rate 0.001; epochs 2–5 continued from the previous student checkpoint at learning rate 0.0005.
+- Evaluated the epoch-1 and epoch-5 checkpoints on PlantVillage validation and the mapped PlantDoc external test set.
+
+### PlantVillage Validation Results
+| Metric | Student, epoch 1 | Student, epoch 5 |
+|---|---:|---:|
+| Accuracy | 95.48% | 98.65% |
+| Macro accuracy | 94.49% | 98.15% |
+| NLL | 0.1320 | 0.0428 |
+| ECE | 0.0093 | 0.0073 |
+
+### PlantDoc External Test Results
+| Metric | Student, epoch 1 | Student, epoch 5 |
+|---|---:|---:|
+| Accuracy | 26.96% | 28.70% |
+| Macro accuracy | 27.49% | 29.04% |
+| NLL | 3.7085 | 3.6332 |
+| ECE | 0.3048 | 0.3517 |
+
+PlantDoc contains only 115 evaluated images across 14 represented classes. Treat these external-test results as limited evidence, not a definitive estimate of real-world performance. ECE improved from epoch 1 to epoch 5 on PlantVillage, but worsened on PlantDoc.
+
+### CPU Benchmark
+| Metric | Student, epoch 1 | Student, epoch 5 |
+|---|---:|---:|
+| Checkpoint size | 6.07 MB | 6.07 MB |
+| Parameters | 1,556,806 | 1,556,806 |
+| Batch size 1 | 29.52 ms/image | 29.33 ms/image |
+| Batch size 16 | 25.09 ms/image | 25.53 ms/image |
+
+### Notes
+- From epoch 1 to epoch 5, the student improved on both PlantVillage validation and PlantDoc accuracy, though PlantDoc ECE increased.
+- The epoch-5 student has about 86% fewer parameters and an approximately 86% smaller checkpoint than the ResNet18 baseline.
+- Despite its smaller size, the student was slower than ResNet18 in this CPU benchmark: 29.33 vs. 10.38 ms/image at batch size 1, and 25.53 vs. 16.66 ms/image at batch size 16.
+- The student therefore demonstrates a substantial model-size reduction, but not a CPU latency improvement on this setup.
+- Benchmark timings are specific to the hardware and runtime configuration and may vary across runs.
