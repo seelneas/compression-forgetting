@@ -246,3 +246,58 @@ PlantDoc results are based on 115 images across 14 represented classes. They sho
 - CPU benchmark timings depend on hardware, runtime, and measurement conditions.
 - The INT8 checkpoint-size measurement is not directly comparable to the other full checkpoints.
 - The experiments evaluate specific configurations and should not be interpreted as universal conclusions about compression methods.
+
+
+
+## 5. Structured Channel Pruning
+
+### Methodology
+
+Dependency-aware magnitude-based structured pruning was applied to the baseline ResNet18 using Torch-Pruning 1.6.0.
+
+- Requested pruning ratio: 10%
+- Importance criterion: L2 magnitude
+- Dependency handling: Torch-Pruning dependency graph
+- Recovery fine-tuning: 3 epochs
+- Optimizer: SGD
+- Learning rate: 0.0001
+- Batch size: 32
+
+### PlantVillage Results
+
+| Metric | Baseline | Structured + Fine-tuning |
+|---|---:|---:|
+| Accuracy | 98.37% | 98.42% |
+| Macro accuracy | 97.78% | 97.74% |
+| NLL | 0.0524 | 0.0588 |
+| ECE | 0.00745 | 0.0207 |
+
+### PlantDoc Results
+
+| Metric | Baseline | Structured + Fine-tuning |
+|---|---:|---:|
+| Accuracy | 25.22% | 26.96% |
+| Macro accuracy | 24.82% | 27.64% |
+| NLL | 3.4784 | 3.0576 |
+| ECE | 0.3902 | 0.2791 |
+
+PlantDoc evaluation contains only 115 images across 14 represented classes. Results should therefore be interpreted cautiously.
+
+### Efficiency Results
+
+| Metric | Baseline | Structured |
+|---|---:|---:|
+| Checkpoint size | 42.79 MB | 33.61 MB |
+| Parameters | 11,196,006 | 8,789,726 |
+| Batch 1 latency | 10.38 ms | 8.66 ms |
+| Batch 16 latency | 16.66 ms | 14.05 ms |
+
+### Interpretation
+
+Structured channel pruning reduced total parameters by approximately 21.49% and checkpoint size by approximately 21.45%.
+
+CPU inference latency improved by approximately 16.57% at batch size 1 and 15.66% at batch size 16.
+
+After three recovery fine-tuning epochs, PlantVillage accuracy was slightly higher than the baseline, while calibration remained worse. PlantDoc metrics also improved, although its small evaluation sample limits the strength of this conclusion.
+
+Unlike unstructured pruning, structured pruning physically reduced channel dimensions and produced measurable storage and CPU latency improvements.
